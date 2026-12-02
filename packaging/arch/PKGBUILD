@@ -1,0 +1,40 @@
+# Maintainer: you <you@example.com>
+pkgname=blacksail
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Small Wine prefix manager for games, built on umu-launcher and GE-Proton"
+arch=(any)
+url="https://example.com/blacksail"  # set once the source is published
+license=(GPL-3.0-or-later)
+depends=(python python-tomli-w umu-launcher)
+optdepends=(
+  'pyside6: the window (blacksail gui)'
+  'cabextract: installing dependencies with winetricks'
+  'icoutils: game icons in the window'
+  'xdg-utils: Browse C: in the file manager'
+  'mangohud: MangoHud toggle'
+  'gamemode: GameMode toggle'
+  'gamescope: Gamescope toggle'
+)
+makedepends=(python-build python-installer python-setuptools python-wheel)
+checkdepends=(python-pytest)
+# build.sh packs the working tree into this tarball and fills in the checksum.
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('SKIP')  # build.sh fills this in
+
+build() {
+  cd "$pkgname-$pkgver"
+  python -m build --wheel --no-isolation
+}
+
+check() {
+  cd "$pkgname-$pkgver"
+  QT_QPA_PLATFORM=offscreen PYTHONPATH="$PWD" python -m pytest -q -p no:cacheprovider
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -Dm644 data/blacksail.desktop "$pkgdir/usr/share/applications/blacksail.desktop"
+  install -Dm644 data/blacksail.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/blacksail.svg"
+}

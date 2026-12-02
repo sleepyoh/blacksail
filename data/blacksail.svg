@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22344a"/>
+      <stop offset="1" stop-color="#101924"/>
+    </linearGradient>
+    <linearGradient id="sail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0a0d12"/>
+      <stop offset="0.65" stop-color="#1b2028"/>
+      <stop offset="1" stop-color="#0a0d12"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8a5a33"/>
+      <stop offset="1" stop-color="#5a3519"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#sky)"/>
+
+  <!-- mast, yards, pennant -->
+  <rect x="62" y="12" width="4.5" height="86" rx="1.5" fill="#6b4425"/>
+  <rect x="28" y="23" width="72" height="4" rx="2" fill="#6b4425"/>
+  <rect x="32" y="77" width="64" height="3.5" rx="1.75" fill="#6b4425"/>
+  <path d="M66 12 L84 16 L66 20 Z" fill="#c2402f"/>
+
+  <!-- the black sail, billowing out -->
+  <path d="M31 26 L97 26 C103 42 103 62 94 79 L34 79 C25 62 25 42 31 26 Z"
+        fill="url(#sail)" stroke="#e9e4d8" stroke-width="2.2" stroke-linejoin="round"/>
+
+  <!-- crossed bones -->
+  <g stroke="#ece6d6" stroke-width="5" stroke-linecap="round">
+    <line x1="48" y1="70" x2="80" y2="54"/>
+    <line x1="48" y1="54" x2="80" y2="70"/>
+  </g>
+  <g fill="#ece6d6">
+    <circle cx="46.5" cy="70.5" r="3.2"/><circle cx="49" cy="73" r="3.2"/>
+    <circle cx="81.5" cy="53.5" r="3.2"/><circle cx="79" cy="51" r="3.2"/>
+    <circle cx="46.5" cy="53.5" r="3.2"/><circle cx="49" cy="51" r="3.2"/>
+    <circle cx="81.5" cy="70.5" r="3.2"/><circle cx="79" cy="73" r="3.2"/>
+  </g>
+
+  <!-- skull -->
+  <path d="M64 33 C53 33 47 40 47 48 C47 53 50 56 54 58 L54 63 L74 63 L74 58
+           C78 56 81 53 81 48 C81 40 75 33 64 33 Z" fill="#ece6d6"/>
+  <ellipse cx="57.5" cy="48" rx="4.6" ry="5" fill="#0b0e13"/>
+  <ellipse cx="70.5" cy="48" rx="4.6" ry="5" fill="#0b0e13"/>
+  <path d="M64 53 L61.5 57.5 L66.5 57.5 Z" fill="#0b0e13"/>
+  <g stroke="#0b0e13" stroke-width="1.6">
+    <line x1="59" y1="59.5" x2="59" y2="63"/>
+    <line x1="64" y1="59.5" x2="64" y2="63"/>
+    <line x1="69" y1="59.5" x2="69" y2="63"/>
+  </g>
+
+  <!-- hull -->
+  <path d="M22 88 L106 88 L96 104 L32 104 Z" fill="url(#wood)" stroke="#3b2210" stroke-width="1.5"/>
+  <rect x="24" y="85" width="80" height="4" rx="2" fill="#a56d3d"/>
+  <g fill="#2a1709"><circle cx="46" cy="95" r="2.3"/><circle cx="64" cy="95" r="2.3"/><circle cx="82" cy="95" r="2.3"/></g>
+
+  <!-- sea -->
+  <path d="M4 104 Q19 97 34 104 T64 104 T94 104 T124 104 L124 96 L124 106
+           C124 116 116 124 106 124 L22 124 C12 124 4 116 4 106 Z" fill="#2f6fa3"/>
+  <path d="M4 112 Q19 106 34 112 T64 112 T94 112 T124 112 L124 106
+           C124 116 116 124 106 124 L22 124 C12 124 4 116 4 106 Z" fill="#245a86"/>
+</svg>

@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blacksail"
+version = "0.1.0"
+description = "A small Wine prefix manager built on umu-launcher and GE-Proton"
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "blacksail contributors" }]
+keywords = ["wine", "proton", "umu", "gaming", "prefix"]
+classifiers = [
+    "Environment :: X11 Applications :: Qt",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment",
+]
+requires-python = ">=3.11"
+dependencies = ["tomli-w"]
+
+[project.optional-dependencies]
+gui = ["PySide6"]
+test = ["pytest"]
+
+[project.scripts]
+blacksail = "blacksail.cli:main"
+
+[project.gui-scripts]
+blacksail-gui = "blacksail.gui:main"
+
+[tool.setuptools.packages.find]
+include = ["blacksail*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

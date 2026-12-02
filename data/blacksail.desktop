@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=blacksail
+GenericName=Wine prefix manager
+Comment=Run Windows games with umu-launcher and GE-Proton
+Exec=blacksail-gui
+Icon=blacksail
+Terminal=false
+Categories=Game;
+Keywords=wine;proton;umu;prefix;bottles;windows;games;
+StartupWMClass=blacksail

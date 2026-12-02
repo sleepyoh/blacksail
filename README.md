@@ -12,7 +12,8 @@ and [GE-Proton](https://github.com/GloriousEggroll/proton-ge-custom).
 
 ## Install
 
-Arch Linux: see [`packaging/arch`](packaging/arch). Other distros: blacksail is a normal
+Arch Linux: `makepkg -si` in [`packaging/arch`](packaging/arch) builds the latest commit
+from GitHub. Other distros: blacksail is a normal
 Python package (`pyproject.toml`).
 
 Runtime dependencies: Python 3.11+, `tomli-w`, `umu-launcher`. Optional: `pyside6` (the

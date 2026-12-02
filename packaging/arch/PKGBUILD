@@ -1,10 +1,10 @@
-# Maintainer: you <you@example.com>
+# Maintainer: sleepyoh
 pkgname=blacksail
-pkgver=0.1.0
+pkgver=0.1.0.r1.7e7e6f0
 pkgrel=1
 pkgdesc="Small Wine prefix manager for games, built on umu-launcher and GE-Proton"
 arch=(any)
-url="https://example.com/blacksail"  # set once the source is published
+url="https://github.com/sleepyoh/blacksail"
 license=(GPL-3.0-or-later)
 depends=(python python-tomli-w umu-launcher)
 optdepends=(
@@ -16,24 +16,31 @@ optdepends=(
   'gamemode: GameMode toggle'
   'gamescope: Gamescope toggle'
 )
-makedepends=(python-build python-installer python-setuptools python-wheel)
+makedepends=(git python-build python-installer python-setuptools python-wheel)
 checkdepends=(python-pytest)
-# build.sh packs the working tree into this tarball and fills in the checksum.
-source=("$pkgname-$pkgver.tar.gz")
-sha256sums=('SKIP')  # build.sh fills this in
+source=("$pkgname::git+https://github.com/sleepyoh/blacksail.git")
+sha256sums=('SKIP')
+
+# Version from pyproject.toml, plus the commit count and hash, e.g. 0.1.0.r12.abc1234
+pkgver() {
+  cd "$pkgname"
+  printf '%s.r%s.%s' \
+    "$(sed -n 's/^version = "\(.*\)"$/\1/p' pyproject.toml | head -n1)" \
+    "$(git rev-list --count HEAD)" "$(git rev-parse --short HEAD)"
+}
 
 build() {
-  cd "$pkgname-$pkgver"
+  cd "$pkgname"
   python -m build --wheel --no-isolation
 }
 
 check() {
-  cd "$pkgname-$pkgver"
+  cd "$pkgname"
   QT_QPA_PLATFORM=offscreen PYTHONPATH="$PWD" python -m pytest -q -p no:cacheprovider
 }
 
 package() {
-  cd "$pkgname-$pkgver"
+  cd "$pkgname"
   python -m installer --destdir="$pkgdir" dist/*.whl
   install -Dm644 data/blacksail.desktop "$pkgdir/usr/share/applications/blacksail.desktop"
   install -Dm644 data/blacksail.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/blacksail.svg"

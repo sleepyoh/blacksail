@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import shlex
+import shutil
 from pathlib import Path
 
 from PySide6.QtCore import Qt
@@ -392,6 +393,16 @@ class SettingsDialog(QDialog):
             (self.gamescope, t.gamescope),
         ):
             box.setChecked(on)
+        for box, cmd in (
+            (self.mangohud, "mangohud"),
+            (self.gamemode, "gamemoderun"),
+            (self.gamescope, "gamescope"),
+        ):
+            if not shutil.which(cmd):
+                box.setText(f"{box.text()} (not installed)")
+                # One that's already on stays clickable so it can be turned off.
+                box.setEnabled(box.isChecked())
+                box.toggled.connect(box.setEnabled)
         self.gamescope.toggled.connect(self.gamescope_args.setEnabled)
         self.gamescope_args.setEnabled(t.gamescope)
         toggles = QGroupBox("Toggles")

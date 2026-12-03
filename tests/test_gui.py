@@ -87,6 +87,21 @@ def test_settings_dialog_roundtrip(window):
     assert "MangoHud, Gamescope" in window.subheader.text()
 
 
+def test_settings_dialog_greys_out_missing_tools(window, monkeypatch):
+    from blacksail.gui import dialogs
+
+    monkeypatch.setattr(dialogs.shutil, "which", lambda c: "/usr/bin/mangohud" if c == "mangohud" else None)
+    pcfg = window.current[1]
+    pcfg.toggles.gamescope = True
+    d = dialogs.SettingsDialog(pcfg)
+    assert d.mangohud.isEnabled() and d.mangohud.text() == "MangoHud overlay"
+    assert not d.gamemode.isEnabled() and "not installed" in d.gamemode.text()
+    # already on: can be turned off, but not back on
+    assert d.gamescope.isEnabled()
+    d.gamescope.setChecked(False)
+    assert not d.gamescope.isEnabled()
+
+
 def test_new_prefix_dialog_args(app, home):
     from blacksail.gui.dialogs import NewPrefixDialog
 

@@ -179,7 +179,7 @@ class MainWindow(QMainWindow):
         return a
 
     def _build_toolbar(self) -> None:
-        """Menus hold every action; the toolbar only the everyday ones."""
+        """App-wide actions are in the menu; everything for a prefix is in the toolbar."""
         new = self._action("New prefix…", "list-add", self.new_prefix, "Ctrl+N", prefix_only=False)
         run_exe = self._action("Run .exe…", "system-run", self.run_exe, "Ctrl+R")
         browse = self._action("Browse C:", "folder-open", self.browse)
@@ -207,10 +207,6 @@ class MainWindow(QMainWindow):
         app_menu.addAction(self.runner_action)
         app_menu.addSeparator()
         app_menu.addAction(quit_)
-        pm = self.menuBar().addMenu("&Prefix")
-        for act in (run_exe, browse, None, winecfg, regedit, deps_, settings, None, log, kill,
-                    None, delete):
-            pm.addSeparator() if act is None else pm.addAction(act)
 
         tb = QToolBar("Main")
         tb.setMovable(False)
@@ -218,7 +214,7 @@ class MainWindow(QMainWindow):
         tb.toggleViewAction().setVisible(False)  # no "hide toolbar" right-click entry
         tb.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
         self.addToolBar(tb)
-        for act in (new, None, run_exe, browse, winecfg, deps_, settings, None, kill):
+        for act in (new, None, run_exe, browse, winecfg, regedit, deps_, settings, None, kill, log, delete):
             tb.addSeparator() if act is None else tb.addAction(act)
         self.toolbar = tb
         # Never narrower than the toolbar, so Qt doesn't fold actions into its » popup.

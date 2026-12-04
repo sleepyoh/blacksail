@@ -170,6 +170,19 @@ def test_new_prefix_dialog_location(app, home):
     assert d.cli_args() == ["new", "W", "--location", str(home / "ssd")]
 
 
+def test_new_prefix_dialog_grows_for_long_path(app, home):
+    from blacksail.gui.dialogs import NewPrefixDialog
+
+    d = NewPrefixDialog(set(), GlobalConfig.load())
+    d.show()
+    d.location.setText("/mnt/" + "/".join(["some long folder name"] * 8))
+    app.processEvents()
+    needed = d.where.heightForWidth(d.where.width())
+    assert needed > d.where.fontMetrics().height()  # it wrapped
+    assert d.where.height() >= needed
+    d.close()
+
+
 def test_preferences_dialog(app, home):
     from blacksail.gui.dialogs import PreferencesDialog
 

@@ -131,6 +131,26 @@ def _folder_row(edit: QLineEdit, parent: QWidget, title: str) -> QHBoxLayout:
     return row
 
 
+class WrappedLabel(QLabel):
+    """Word-wrapped label that keeps room for all its lines, growing the window if needed."""
+
+    def __init__(self):
+        super().__init__()
+        self.setWordWrap(True)
+
+    def setText(self, text: str) -> None:
+        super().setText(text)
+        self._fit()
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self._fit()
+
+    def _fit(self) -> None:
+        self.setMinimumHeight(0)  # heightForWidth() never goes below the minimum
+        self.setMinimumHeight(self.heightForWidth(self.width()))
+
+
 class NewPrefixDialog(QDialog):
     def __init__(self, existing: set[str], gcfg: GlobalConfig, parent=None):
         super().__init__(parent)
@@ -147,8 +167,7 @@ class NewPrefixDialog(QDialog):
         self.runner = _runner_combo(None)
         self.deps = QLineEdit()
         self.deps.setPlaceholderText("optional winetricks verbs, e.g. d3dx9 vcrun2022")
-        self.where = QLabel()
-        self.where.setWordWrap(True)
+        self.where = WrappedLabel()
         self.name.textChanged.connect(self._update_where)
         self.location.textChanged.connect(self._update_where)
         form = QFormLayout()

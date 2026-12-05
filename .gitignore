@@ -9,3 +9,6 @@ packaging/arch/pkg/
 packaging/arch/build.sh
 packaging/arch/blacksail/
 packaging/arch/*.pkg.tar.*
+CLAUDE.md
+PLAN.md
+plan.md
